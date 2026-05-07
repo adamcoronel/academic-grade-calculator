@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Academic Grade Calculator</title>
+        <meta
+            name="description"
+            content="The Academic Grade Calculator is a free modern tool for calculating weighted grades."
+        />
+        <link rel="stylesheet" href="grade-calculator.css" />
+        <script src="grade-calculator.js" defer></script>
+    </head>
+
+    <body>
+        <header class="page-header">
+            <h1>Grade Calculator</h1>
+            <span class="subtitle">Weighted academic grades</span>
+        </header>
+
+        <form class="calc-form" id="gradeForm" novalidate>
+            <!-- Attendance -->
+            <article class="category" data-category="attendance">
+                <div class="category-header">
+                    <span class="category-dot" aria-hidden="true"></span>
+                    <label class="sr-only" for="cat-name-attendance"
+                        >Category name</label
+                    >
+                    <input
+                        class="category-name-input"
+                        id="cat-name-attendance"
+                        type="text"
+                        value="Attendance"
+                        aria-label="Category name"
+                    />
+                    <span class="category-weight-label">Weight</span>
+                    <label class="sr-only" for="cat-weight-attendance"
+                        >Weight %</label
+                    >
+                    <input
+                        class="category-weight-input"
+                        id="cat-weight-attendance"
+                        type="number"
+                        value="10"
+                        min="0"
+                        max="100"
+                        aria-label="Category weight %"
+                    />
+                    <span class="category-weight-label">%</span>
+                    <output
+                        class="category-score"
+                        id="cat-score-attendance"
+                        aria-live="polite"
+                        >—</output
+                    >
+                    <button
+                        type="button"
+                        class="btn-remove-category"
+                        aria-label="Remove category"
+                    >
+                        ✕
+                    </button>
+                </div>
+
+                <div class="grade-table-wrap">
+                    <table aria-label="Attendance grades">
+                        <thead>
+                            <tr>
+                                <th scope="col">Grade Item</th>
+                                <th scope="col">Points Earned</th>
+                                <th scope="col">Points Total</th>
+                                <th scope="col">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">
+                                    <input
+                                        class="row-name-input"
+                                        type="text"
+                                        value="Attendance"
+                                        aria-label="Grade item name"
+                                    />
+                                </th>
+                                <td>
+                                    <input
+                                        class="row-points-input earned"
+                                        type="number"
+                                        placeholder="10"
+                                        min="0"
+                                        value="10"
+                                        aria-label="Points earned"
+                                    />
+                                </td>
+                                <td>
+                                    <input
+                                        class="row-points-input total"
+                                        type="number"
+                                        placeholder="10"
+                                        min="0"
+                                        value="10"
+                                        aria-label="Points total"
+                                    />
+                                </td>
+                                <td>
+                                    <output class="row-pct" aria-live="polite"
+                                        >—</output
+                                    >
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card-footer">
+                    <button
+                        type="button"
+                        class="btn btn-add"
+                        aria-label="Add row to Attendance"
+                    >
+                        + Add Row
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-danger btn-del"
+                        aria-label="Delete last row from Attendance"
+                    >
+                        − Delete Row
+                    </button>
+                </div>
+            </article>
+
+            <!-- Assignments -->
+            <article class="category" data-category="assignments">
+                <div class="category-header">
+                    <span class="category-dot" aria-hidden="true"></span>
+                    <label class="sr-only" for="cat-name-assignments"
+                        >Category name</label
+                    >
+                    <input
+                        class="category-name-input"
+                        id="cat-name-assignments"
+                        type="text"
+                        value="Assignments"
+                        aria-label="Category name"
+                    />
+                    <span class="category-weight-label">Weight</span>
+                    <label class="sr-only" for="cat-weight-assignments"
+                        >Weight %</label
+                    >
+                    <input
+                        class="category-weight-input"
+                        id="cat-weight-assignments"
+                        type="number"
+                        value="25"
+                        min="0"
+                        max="100"
+                        aria-label="Category weight %"
+                    />
+                    <span class="category-weight-label">%</span>
+                    <output
+                        class="category-score"
+                        id="cat-score-assignments"
+                        aria-live="polite"
+                        >—</output
+                    >
+                    <button
+                        type="button"
+                        class="btn-remove-category"
+                        aria-label="Remove category"
+                    >
+                        ✕
+                    </button>
+                </div>
+
+                <div class="grade-table-wrap">
+                    <table aria-label="Assignment grades">
+                        <thead>
+                            <tr>
+                                <th scope="col">Grade Item</th>
+                                <th scope="col">Points Earned</th>
+                                <th scope="col">Points Total</th>
+                                <th scope="col">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">
+                                    <input
+                                        class="row-name-input"
+                                        type="text"
+                                        value="Assignment 1"
+                                        aria-label="Grade item name"
+                                    />
+                                </th>
+                                <td>
+                                    <input
+                                        class="row-points-input earned"
+                                        type="number"
+                                        placeholder="0"
+                                        min="0"
+                                        value="100"
+                                        aria-label="Points earned"
+                                    />
+                                </td>
+                                <td>
+                                    <input
+                                        class="row-points-input total"
+                                        type="number"
+                                        placeholder="100"
+                                        min="0"
+                                        value="100"
+                                        aria-label="Points total"
+                                    />
+                                </td>
+                                <td>
+                                    <output class="row-pct" aria-live="polite"
+                                        >—</output
+                                    >
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">
+                                    <input
+                                        class="row-name-input"
+                                        type="text"
+                                        value="Assignment 2"
+                                        aria-label="Grade item name"
+                                    />
+                                </th>
+                                <td>
+                                    <input
+                                        class="row-points-input earned"
+                                        type="number"
+                                        placeholder="0"
+                                        min="0"
+                                        value="150"
+                                        aria-label="Points earned"
+                                    />
+                                </td>
+                                <td>
+                                    <input
+                                        class="row-points-input total"
+                                        type="number"
+                                        placeholder="150"
+                                        min="0"
+                                        value="150"
+                                        aria-label="Points total"
+                                    />
+                                </td>
+                                <td>
+                                    <output class="row-pct" aria-live="polite"
+                                        >—</output
+                                    >
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">
+                                    <input
+                                        class="row-name-input"
+                                        type="text"
+                                        value="Assignment 3"
+                                        aria-label="Grade item name"
+                                    />
+                                </th>
+                                <td>
+                                    <input
+                                        class="row-points-input earned"
+                                        type="number"
+                                        placeholder="0"
+                                        min="0"
+                                        value="246"
+                                        aria-label="Points earned"
+                                    />
+                                </td>
+                                <td>
+                                    <input
+                                        class="row-points-input total"
+                                        type="number"
+                                        placeholder="250"
+                                        min="0"
+                                        value="250"
+                                        aria-label="Points total"
+                                    />
+                                </td>
+                                <td>
+                                    <output class="row-pct" aria-live="polite"
+                                        >—</output
+                                    >
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card-footer">
+                    <button
+                        type="button"
+                        class="btn btn-add"
+                        aria-label="Add row to Assignments"
+                    >
+                        + Add Row
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-danger btn-del"
+                        aria-label="Delete last row from Assignments"
+                    >
+                        − Delete Row
+                    </button>
+                </div>
+            </article>
+
+            <!-- Midterm Exam -->
+            <article class="category" data-category="midterm">
+                <div class="category-header">
+                    <span class="category-dot" aria-hidden="true"></span>
+                    <label class="sr-only" for="cat-name-midterm"
+                        >Category name</label
+                    >
+                    <input
+                        class="category-name-input"
+                        id="cat-name-midterm"
+                        type="text"
+                        value="Midterm Exam"
+                        aria-label="Category name"
+                    />
+                    <span class="category-weight-label">Weight</span>
+                    <label class="sr-only" for="cat-weight-midterm"
+                        >Weight %</label
+                    >
+                    <input
+                        class="category-weight-input"
+                        id="cat-weight-midterm"
+                        type="number"
+                        value="20"
+                        min="0"
+                        max="100"
+                        aria-label="Category weight %"
+                    />
+                    <span class="category-weight-label">%</span>
+                    <output
+                        class="category-score"
+                        id="cat-score-midterm"
+                        aria-live="polite"
+                        >—</output
+                    >
+                    <button
+                        type="button"
+                        class="btn-remove-category"
+                        aria-label="Remove category"
+                    >
+                        ✕
+                    </button>
+                </div>
+
+                <div class="grade-table-wrap">
+                    <table aria-label="Midterm Exam grades">
+                        <thead>
+                            <tr>
+                                <th scope="col">Grade Item</th>
+                                <th scope="col">Points Earned</th>
+                                <th scope="col">Points Total</th>
+                                <th scope="col">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">
+                                    <input
+                                        class="row-name-input"
+                                        type="text"
+                                        value="Midterm Exam"
+                                        aria-label="Grade item name"
+                                    />
+                                </th>
+                                <td>
+                                    <input
+                                        class="row-points-input earned"
+                                        type="number"
+                                        placeholder="0"
+                                        min="0"
+                                        aria-label="Points earned"
+                                    />
+                                </td>
+                                <td>
+                                    <input
+                                        class="row-points-input total"
+                                        type="number"
+                                        placeholder="100"
+                                        min="0"
+                                        value="100"
+                                        aria-label="Points total"
+                                    />
+                                </td>
+                                <td>
+                                    <output class="row-pct" aria-live="polite"
+                                        >—</output
+                                    >
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card-footer">
+                    <button
+                        type="button"
+                        class="btn btn-add"
+                        aria-label="Add row to Midterm Exam"
+                    >
+                        + Add Row
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-danger btn-del"
+                        aria-label="Delete last row from Midterm Exam"
+                    >
+                        − Delete Row
+                    </button>
+                </div>
+            </article>
+
+            <!-- Project -->
+            <article class="category" data-category="project">
+                <div class="category-header">
+                    <span class="category-dot" aria-hidden="true"></span>
+                    <label class="sr-only" for="cat-name-project"
+                        >Category name</label
+                    >
+                    <input
+                        class="category-name-input"
+                        id="cat-name-project"
+                        type="text"
+                        value="Project"
+                        aria-label="Category name"
+                    />
+                    <span class="category-weight-label">Weight</span>
+                    <label class="sr-only" for="cat-weight-project"
+                        >Weight %</label
+                    >
+                    <input
+                        class="category-weight-input"
+                        id="cat-weight-project"
+                        type="number"
+                        value="25"
+                        min="0"
+                        max="100"
+                        aria-label="Category weight %"
+                    />
+                    <span class="category-weight-label">%</span>
+                    <output
+                        class="category-score"
+                        id="cat-score-project"
+                        aria-live="polite"
+                        >—</output
+                    >
+                    <button
+                        type="button"
+                        class="btn-remove-category"
+                        aria-label="Remove category"
+                    >
+                        ✕
+                    </button>
+                </div>
+
+                <div class="grade-table-wrap">
+                    <table aria-label="Project grades">
+                        <thead>
+                            <tr>
+                                <th scope="col">Grade Item</th>
+                                <th scope="col">Points Earned</th>
+                                <th scope="col">Points Total</th>
+                                <th scope="col">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">
+                                    <input
+                                        class="row-name-input"
+                                        type="text"
+                                        value="Proposal"
+                                        aria-label="Grade item name"
+                                    />
+                                </th>
+                                <td>
+                                    <input
+                                        class="row-points-input earned"
+                                        type="number"
+                                        placeholder="0"
+                                        min="0"
+                                        aria-label="Points earned"
+                                    />
+                                </td>
+                                <td>
+                                    <input
+                                        class="row-points-input total"
+                                        type="number"
+                                        placeholder="20"
+                                        min="0"
+                                        value="20"
+                                        aria-label="Points total"
+                                    />
+                                </td>
+                                <td>
+                                    <output class="row-pct" aria-live="polite"
+                                        >—</output
+                                    >
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">
+                                    <input
+                                        class="row-name-input"
+                                        type="text"
+                                        value="Draft"
+                                        aria-label="Grade item name"
+                                    />
+                                </th>
+                                <td>
+                                    <input
+                                        class="row-points-input earned"
+                                        type="number"
+                                        placeholder="0"
+                                        min="0"
+                                        aria-label="Points earned"
+                                    />
+                                </td>
+                                <td>
+                                    <input
+                                        class="row-points-input total"
+                                        type="number"
+                                        placeholder="30"
+                                        min="0"
+                                        value="30"
+                                        aria-label="Points total"
+                                    />
+                                </td>
+                                <td>
+                                    <output class="row-pct" aria-live="polite"
+                                        >—</output
+                                    >
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">
+                                    <input
+                                        class="row-name-input"
+                                        type="text"
+                                        value="Final Submission"
+                                        aria-label="Grade item name"
+                                    />
+                                </th>
+                                <td>
+                                    <input
+                                        class="row-points-input earned"
+                                        type="number"
+                                        placeholder="0"
+                                        min="0"
+                                        aria-label="Points earned"
+                                    />
+                                </td>
+                                <td>
+                                    <input
+                                        class="row-points-input total"
+                                        type="number"
+                                        placeholder="100"
+                                        min="0"
+                                        value="100"
+                                        aria-label="Points total"
+                                    />
+                                </td>
+                                <td>
+                                    <output class="row-pct" aria-live="polite"
+                                        >—</output
+                                    >
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card-footer">
+                    <button
+                        type="button"
+                        class="btn btn-add"
+                        aria-label="Add row to Project"
+                    >
+                        + Add Row
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-danger btn-del"
+                        aria-label="Delete last row from Project"
+                    >
+                        − Delete Row
+                    </button>
+                </div>
+            </article>
+
+            <!-- Final Exam -->
+            <article class="category" data-category="final">
+                <div class="category-header">
+                    <span class="category-dot" aria-hidden="true"></span>
+                    <label class="sr-only" for="cat-name-final"
+                        >Category name</label
+                    >
+                    <input
+                        class="category-name-input"
+                        id="cat-name-final"
+                        type="text"
+                        value="Final Exam"
+                        aria-label="Category name"
+                    />
+                    <span class="category-weight-label">Weight</span>
+                    <label class="sr-only" for="cat-weight-final"
+                        >Weight %</label
+                    >
+                    <input
+                        class="category-weight-input"
+                        id="cat-weight-final"
+                        type="number"
+                        value="20"
+                        min="0"
+                        max="100"
+                        aria-label="Category weight %"
+                    />
+                    <span class="category-weight-label">%</span>
+                    <output
+                        class="category-score"
+                        id="cat-score-final"
+                        aria-live="polite"
+                        >—</output
+                    >
+                    <button
+                        type="button"
+                        class="btn-remove-category"
+                        aria-label="Remove category"
+                    >
+                        ✕
+                    </button>
+                </div>
+
+                <div class="grade-table-wrap">
+                    <table aria-label="Final Exam grades">
+                        <thead>
+                            <tr>
+                                <th scope="col">Grade Item</th>
+                                <th scope="col">Points Earned</th>
+                                <th scope="col">Points Total</th>
+                                <th scope="col">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">
+                                    <input
+                                        class="row-name-input"
+                                        type="text"
+                                        value="Final Exam"
+                                        aria-label="Grade item name"
+                                    />
+                                </th>
+                                <td>
+                                    <input
+                                        class="row-points-input earned"
+                                        type="number"
+                                        placeholder="0"
+                                        min="0"
+                                        aria-label="Points earned"
+                                    />
+                                </td>
+                                <td>
+                                    <input
+                                        class="row-points-input total"
+                                        type="number"
+                                        placeholder="200"
+                                        min="0"
+                                        value="200"
+                                        aria-label="Points total"
+                                    />
+                                </td>
+                                <td>
+                                    <output class="row-pct" aria-live="polite"
+                                        >—</output
+                                    >
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card-footer">
+                    <button
+                        type="button"
+                        class="btn btn-add"
+                        aria-label="Add row to Final Exam"
+                    >
+                        + Add Row
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-danger btn-del"
+                        aria-label="Delete last row from Final Exam"
+                    >
+                        − Delete Row
+                    </button>
+                </div>
+            </article>
+
+            <!-- Add Category -->
+            <div class="add-category-wrap">
+                <button
+                    type="button"
+                    class="btn btn-add-category"
+                    id="btnAddCategory"
+                >
+                    + Add Category
+                </button>
+            </div>
+
+            <!-- Summary -->
+            <section class="summary" aria-label="Overall grade summary">
+                <span class="summary-label">Overall Grade</span>
+                <div class="summary-right">
+                    <span class="summary-note"
+                        >Enter scores above to calculate your weighted
+                        grade.</span
+                    >
+                    <output
+                        class="summary-score"
+                        id="overall-score"
+                        aria-live="polite"
+                        >—</output
+                    >
+                    <output
+                        class="summary-letter"
+                        id="overall-letter"
+                        aria-live="polite"
+                    ></output>
+                </div>
+            </section>
+        </form>
+    </body>
+</html>
